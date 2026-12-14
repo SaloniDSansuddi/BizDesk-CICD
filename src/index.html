@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizDesk - Business Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <h2 class="logo">BizDesk<span>.</span></h2>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <nav>
+                <a href="#" class="active" data-page="dashboard">Dashboard</a>
+                <a href="#" data-page="invoices">Invoices</a>
+                <a href="#" data-page="customers">Customers</a>
+                <a href="#" data-page="expenses">Expenses</a>
+                <a href="#" data-page="reports">Reports</a>
+                <a href="#" data-page="settings">Settings</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Business Workspace</p>
+                <small>BizDesk Management</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2 id="page-title">Dashboard</h2>
+                    <p>Welcome back! Here's your business overview.</p>
+                </div>
+                <div class="profile">MK</div>
+            </header>
+
+            <section id="dashboard" class="page active-page">
+                <div class="welcome">
+                    <h1>Welcome to BizDesk 👋</h1>
+                    <p>Manage your business activities in one place.</p>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <p>Total Revenue</p>
+                        <h2 id="revenue">₹85,000</h2>
+                        <small>Business income</small>
+                    </div>
+                    <div class="stat-card">
+                        <p>Total Invoices</p>
+                        <h2 id="invoice-count">24</h2>
+                        <small>Invoices created</small>
+                    </div>
+                    <div class="stat-card">
+                        <p>Outstanding</p>
+                        <h2 id="outstanding">₹18,500</h2>
+                        <small>Pending payments</small>
+                    </div>
+                    <div class="stat-card">
+                        <p>Total Expenses</p>
+                        <h2 id="expense-total">₹12,000</h2>
+                        <small>Business expenses</small>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Recent Invoices</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Invoice ID</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-invoices">
+                                <tr>
+                                    <td>INV-001</td>
+                                    <td>Rahul Sharma</td>
+                                    <td>₹15,000</td>
+                                    <td><span class="paid">Paid</span></td>
+                                </tr>
+                                <tr>
+                                    <td>INV-002</td>
+                                    <td>Priya Enterprises</td>
+                                    <td>₹8,500</td>
+                                    <td><span class="pending">Pending</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="invoices" class="page">
+                <div class="section-heading">
+                    <div>
+                        <h2>Invoice Management</h2>
+                        <p>Create and manage customer invoices.</p>
+                    </div>
+                    <button onclick="addInvoice()">+ Add Invoice</button>
+                </div>
+                <div class="panel">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Invoice ID</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invoice-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="customers" class="page">
+                <div class="section-heading">
+                    <div>
+                        <h2>Customers</h2>
+                        <p>View your customer information.</p>
+                    </div>
+                    <button onclick="addCustomer()">+ Add Customer</button>
+                </div>
+                <div class="panel">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customer-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="expenses" class="page">
+                <div class="section-heading">
+                    <div>
+                        <h2>Expenses</h2>
+                        <p>Track your business spending.</p>
+                    </div>
+                    <button onclick="addExpense()">+ Add Expense</button>
+                </div>
+                <div class="panel">
+                    <h3>Expense Records</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expense-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reports" class="page">
+                <h2>Business Reports</h2>
+                <p>Overview of your business performance.</p>
+                <div class="stats">
+                    <div class="stat-card">
+                        <p>Revenue</p>
+                        <h2>₹85,000</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Expenses</p>
+                        <h2>₹12,000</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Net Balance</p>
+                        <h2>₹73,000</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section id="settings" class="page">
+                <h2>Settings</h2>
+                <div class="panel">
+                    <h3>Business Profile</h3>
+                    <p><strong>Application:</strong> BizDesk</p>
+                    <p><strong>Category:</strong> Business Management</p>
+                    <p><strong>Version:</strong> 1.0</p>
+                </div>
+            </section>
+
+            <footer>© 2026 BizDesk. Business Management Dashboard.</footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
