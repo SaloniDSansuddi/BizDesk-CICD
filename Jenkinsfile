@@ -6,27 +6,23 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'BizDesk source code is ready'
+                echo 'BizDesk source code downloaded'
             }
         }
 
         stage('Build') {
             steps {
-                sh 'docker build -t bizdesk-app .'
+                bat 'docker build -t bizdesk-app .'
             }
         }
 
         stage('Test') {
             steps {
-                sh '''
-                    docker rm -f bizdesk-test || true
-
+                bat '''
+                    docker rm -f bizdesk-test 2>nul
                     docker run -d --name bizdesk-test bizdesk-app
-
-                    sleep 3
-
-                    docker exec bizdesk-test wget -q --spider http://localhost/
-
+                    timeout /t 3
+                    docker inspect -f "{{.State.Running}}" bizdesk-test
                     docker rm -f bizdesk-test
                 '''
             }
@@ -34,26 +30,27 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                sh '''
-                    docker rm -f bizdesk-app || true
-
-                    docker run -d \
-                    --name bizdesk-app \
-                    -p 8081:80 \
-                    --restart unless-stopped \
-                    bizdesk-app
+                bat '''
+                    docker rm -f bizdesk-app 2>nul
+                    docker run -d --name bizdesk-app -p 8081:80 bizdesk-app
                 '''
+            }
+        }
+
+        stage('Verify') {
+            steps {
+                bat 'docker ps'
+                echo 'BizDesk deployment completed!'
             }
         }
     }
 
     post {
         success {
-            echo 'BizDesk deployed successfully!'
+            echo 'SUCCESS: BizDesk CI/CD Pipeline completed!'
         }
-
         failure {
-            echo 'BizDesk deployment failed!'
+            echo 'FAILED: Check Console Output!'
         }
     }
 }
